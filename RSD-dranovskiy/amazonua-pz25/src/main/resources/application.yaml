@@ -1,0 +1,9 @@
+﻿spring:
+  application: {name: amazonua-pz25}
+  datasource: {url: jdbc:postgresql://localhost:5432/gamesdb, username: games, password: games}
+  jpa:
+    hibernate: {ddl-auto: validate}
+    open-in-view: false
+    show-sql: true
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml

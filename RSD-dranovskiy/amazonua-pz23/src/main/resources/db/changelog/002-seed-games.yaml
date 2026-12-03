@@ -1,0 +1,167 @@
+﻿databaseChangeLog:
+  - changeSet:
+      id: 002-seed-games
+      author: student
+      changes:
+        - insert:
+            tableName: games
+            columns:
+              - column: {name: id, valueNumeric: 1}
+              - column: {name: title, value: "Game 1"}
+              - column: {name: genre, value: "Action"}
+              - column: {name: price, valueNumeric: 120.00}
+              - column: {name: description, value: "Description 1"}
+        - insert:
+            tableName: games
+            columns:
+              - column: {name: id, valueNumeric: 2}
+              - column: {name: title, value: "Game 2"}
+              - column: {name: genre, value: "RPG"}
+              - column: {name: price, valueNumeric: 140.00}
+              - column: {name: description, value: "Description 2"}
+        - insert:
+            tableName: games
+            columns:
+              - column: {name: id, valueNumeric: 3}
+              - column: {name: title, value: "Game 3"}
+              - column: {name: genre, value: "Action"}
+              - column: {name: price, valueNumeric: 160.00}
+              - column: {name: description, value: "Description 3"}
+        - insert:
+            tableName: games
+            columns:
+              - column: {name: id, valueNumeric: 4}
+              - column: {name: title, value: "Game 4"}
+              - column: {name: genre, value: "RPG"}
+              - column: {name: price, valueNumeric: 180.00}
+              - column: {name: description, value: "Description 4"}
+        - insert:
+            tableName: games
+            columns:
+              - column: {name: id, valueNumeric: 5}
+              - column: {name: title, value: "Game 5"}
+              - column: {name: genre, value: "Action"}
+              - column: {name: price, valueNumeric: 200.00}
+              - column: {name: description, value: "Description 5"}
+        - insert:
+            tableName: games
+            columns:
+              - column: {name: id, valueNumeric: 6}
+              - column: {name: title, value: "Game 6"}
+              - column: {name: genre, value: "RPG"}
+              - column: {name: price, valueNumeric: 220.00}
+              - column: {name: description, value: "Description 6"}
+        - insert:
+            tableName: games
+            columns:
+              - column: {name: id, valueNumeric: 7}
+              - column: {name: title, value: "Game 7"}
+              - column: {name: genre, value: "Action"}
+              - column: {name: price, valueNumeric: 240.00}
+              - column: {name: description, value: "Description 7"}
+        - insert:
+            tableName: games
+            columns:
+              - column: {name: id, valueNumeric: 8}
+              - column: {name: title, value: "Game 8"}
+              - column: {name: genre, value: "RPG"}
+              - column: {name: price, valueNumeric: 260.00}
+              - column: {name: description, value: "Description 8"}
+        - insert:
+            tableName: games
+            columns:
+              - column: {name: id, valueNumeric: 9}
+              - column: {name: title, value: "Game 9"}
+              - column: {name: genre, value: "Action"}
+              - column: {name: price, valueNumeric: 280.00}
+              - column: {name: description, value: "Description 9"}
+        - insert:
+            tableName: games
+            columns:
+              - column: {name: id, valueNumeric: 10}
+              - column: {name: title, value: "Game 10"}
+              - column: {name: genre, value: "RPG"}
+              - column: {name: price, valueNumeric: 300.00}
+              - column: {name: description, value: "Description 10"}
+        - insert:
+            tableName: games
+            columns:
+              - column: {name: id, valueNumeric: 11}
+              - column: {name: title, value: "Game 11"}
+              - column: {name: genre, value: "Action"}
+              - column: {name: price, valueNumeric: 320.00}
+              - column: {name: description, value: "Description 11"}
+        - insert:
+            tableName: games
+            columns:
+              - column: {name: id, valueNumeric: 12}
+              - column: {name: title, value: "Game 12"}
+              - column: {name: genre, value: "RPG"}
+              - column: {name: price, valueNumeric: 340.00}
+              - column: {name: description, value: "Description 12"}
+        - insert:
+            tableName: games
+            columns:
+              - column: {name: id, valueNumeric: 13}
+              - column: {name: title, value: "Game 13"}
+              - column: {name: genre, value: "Action"}
+              - column: {name: price, valueNumeric: 360.00}
+              - column: {name: description, value: "Description 13"}
+        - insert:
+            tableName: games
+            columns:
+              - column: {name: id, valueNumeric: 14}
+              - column: {name: title, value: "Game 14"}
+              - column: {name: genre, value: "RPG"}
+              - column: {name: price, valueNumeric: 380.00}
+              - column: {name: description, value: "Description 14"}
+        - insert:
+            tableName: games
+            columns:
+              - column: {name: id, valueNumeric: 15}
+              - column: {name: title, value: "Game 15"}
+              - column: {name: genre, value: "Action"}
+              - column: {name: price, valueNumeric: 400.00}
+              - column: {name: description, value: "Description 15"}
+        - insert:
+            tableName: games
+            columns:
+              - column: {name: id, valueNumeric: 16}
+              - column: {name: title, value: "Game 16"}
+              - column: {name: genre, value: "RPG"}
+              - column: {name: price, valueNumeric: 420.00}
+              - column: {name: description, value: "Description 16"}
+        - insert:
+            tableName: games
+            columns:
+              - column: {name: id, valueNumeric: 17}
+              - column: {name: title, value: "Game 17"}
+              - column: {name: genre, value: "Action"}
+              - column: {name: price, valueNumeric: 440.00}
+              - column: {name: description, value: "Description 17"}
+        - insert:
+            tableName: games
+            columns:
+              - column: {name: id, valueNumeric: 18}
+              - column: {name: title, value: "Game 18"}
+              - column: {name: genre, value: "RPG"}
+              - column: {name: price, valueNumeric: 460.00}
+              - column: {name: description, value: "Description 18"}
+        - insert:
+            tableName: games
+            columns:
+              - column: {name: id, valueNumeric: 19}
+              - column: {name: title, value: "Game 19"}
+              - column: {name: genre, value: "Action"}
+              - column: {name: price, valueNumeric: 480.00}
+              - column: {name: description, value: "Description 19"}
+        - insert:
+            tableName: games
+            columns:
+              - column: {name: id, valueNumeric: 20}
+              - column: {name: title, value: "Game 20"}
+              - column: {name: genre, value: "RPG"}
+              - column: {name: price, valueNumeric: 500.00}
+              - column: {name: description, value: "Description 20"}
+        - sql:
+            sql: ALTER TABLE games ALTER COLUMN id RESTART WITH 21;

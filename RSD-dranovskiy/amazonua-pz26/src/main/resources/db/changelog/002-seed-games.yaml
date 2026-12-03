@@ -1,0 +1,15 @@
+﻿databaseChangeLog:
+  - changeSet:
+      id: 002-seed-games
+      author: student
+      changes:
+        - insert:
+            tableName: games
+            columns:
+              - column: {name: id, valueNumeric: 1}
+              - column: {name: title, value: "Hades"}
+              - column: {name: genre, value: "Roguelike"}
+              - column: {name: price, valueNumeric: 24.99}
+              - column: {name: description, value: "Action roguelike"}
+        - sql:
+            sql: ALTER TABLE games ALTER COLUMN id RESTART WITH 2;

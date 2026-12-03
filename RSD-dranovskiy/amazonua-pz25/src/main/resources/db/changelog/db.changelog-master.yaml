@@ -1,0 +1,4 @@
+﻿databaseChangeLog:
+  - include: {file: db/changelog/001-create-games.yaml}
+  - include: {file: db/changelog/002-seed-games.yaml}
+  - include: {file: db/changelog/003-fts-games.yaml}

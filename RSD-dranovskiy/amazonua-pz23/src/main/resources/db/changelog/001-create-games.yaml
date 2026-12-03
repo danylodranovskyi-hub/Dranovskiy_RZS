@@ -1,0 +1,13 @@
+﻿databaseChangeLog:
+  - changeSet:
+      id: 001-create-games
+      author: student
+      changes:
+        - createTable:
+            tableName: games
+            columns:
+              - column: {name: id, type: BIGINT, autoIncrement: true, constraints: {primaryKey: true, nullable: false}}
+              - column: {name: title, type: VARCHAR(255), constraints: {nullable: false}}
+              - column: {name: genre, type: VARCHAR(100), constraints: {nullable: false}}
+              - column: {name: price, type: "NUMERIC(10,2)", constraints: {nullable: false}}
+              - column: {name: description, type: VARCHAR(1000)}

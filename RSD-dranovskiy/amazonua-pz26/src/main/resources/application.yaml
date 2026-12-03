@@ -1,0 +1,11 @@
+﻿spring:
+  application: {name: amazonua-pz26}
+  datasource: {url: jdbc:postgresql://localhost:5432/gamesdb, username: games, password: games}
+  jpa:
+    hibernate: {ddl-auto: validate}
+    open-in-view: false
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/gamesdb

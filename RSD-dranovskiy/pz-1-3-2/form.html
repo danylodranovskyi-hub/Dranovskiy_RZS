@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Створення зони в SENTINEL через звичайну HTML-форму.">
+  <title>Нова зона — SENTINEL</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <p class="eyebrow">SENTINEL · POST /v1/zones</p>
+      <h1>Створити зону</h1>
+      <p class="lead">
+        Форма надсилає <code>application/x-www-form-urlencoded</code> без JavaScript.
+        Успішна відповідь — <strong>303 See Other</strong> з <code>Location: /v1/zones/&lt;id&gt;</code>.
+      </p>
+    </header>
+
+    <form
+      class="zone-form"
+      action="http://localhost:8080/v1/zones"
+      method="post"
+      accept-charset="utf-8"
+    >
+      <div class="field">
+        <label for="name">Назва зони <span class="required" aria-hidden="true">*</span></label>
+        <input
+          id="name"
+          name="name"
+          type="text"
+          required
+          maxlength="120"
+          autocomplete="off"
+          aria-describedby="name-help"
+        >
+        <p id="name-help" class="help">
+          Обов'язкове текстове поле. Сервер не обмежує довжину; 120 символів — обмеження форми.
+        </p>
+      </div>
+
+      <div class="field">
+        <label for="kind">Тип зони</label>
+        <select id="kind" name="kind" aria-describedby="kind-help">
+          <option value="aoi" selected>aoi — area of interest</option>
+          <option value="restricted">restricted — заборонена</option>
+          <option value="lane">lane — коридор</option>
+          <option value="airspace">airspace — повітряний простір</option>
+        </select>
+        <p id="kind-help" class="help">
+          Дозволені значення: <code>aoi</code>, <code>restricted</code>, <code>lane</code>, <code>airspace</code>.
+          Якщо поле не надіслати, сервер використає <code>aoi</code>.
+        </p>
+      </div>
+
+      <div class="field">
+        <label for="polygon">Полігон <span class="required" aria-hidden="true">*</span></label>
+        <textarea
+          id="polygon"
+          name="polygon"
+          rows="5"
+          required
+          spellcheck="false"
+          placeholder="13.1,43.1; 13.9,43.1; 13.9,43.9; 13.1,43.9"
+          pattern="^\s*-?\d+(?:\.\d+)?\s*,\s*-?\d+(?:\.\d+)?(?:\s*[;]\s*-?\d+(?:\.\d+)?\s*,\s*-?\d+(?:\.\d+)?){2,}\s*$"
+          aria-describedby="polygon-help polygon-format"
+        ></textarea>
+        <p id="polygon-help" class="help">
+          Щонайменше 3 точки. Кожна точка — пара <code>довгота,широта</code>.
+          Точки розділяються <code>;</code> або новим рядком.
+        </p>
+        <p id="polygon-format" class="example">
+          Приклад: <code>13.1,43.1; 13.9,43.1; 13.9,43.9</code>
+        </p>
+      </div>
+
+      <fieldset class="field rules">
+        <legend>Правило зони</legend>
+        <div class="checkbox-row">
+          <input
+            id="alert-on-entry"
+            name="rules[alertOnEntry]"
+            type="checkbox"
+            value="on"
+            checked
+            aria-describedby="rules-help"
+          >
+          <label for="alert-on-entry">Створювати подію при вході треку</label>
+        </div>
+        <p id="rules-help" class="help">
+          Необов'язкове. За замовчуванням сервер ставить <code>alertOnEntry: true</code>.
+        </p>
+      </fieldset>
+
+      <button class="submit" type="submit">Створити зону</button>
+
+      <p class="note">
+        Перед надсиланням запустіть SENTINEL: <code>cd sentinel &amp;&amp; npm run dev</code>.
+        Після успіху браузер відкриє JSON створеної зони — перезавантаження цієї
+        сторінки не створить дубль.
+      </p>
+    </form>
+
+    <p class="back"><a href="REQUIREMENTS.md">Таблиця виявлених вимог API</a></p>
+  </main>
+</body>
+</html>
