@@ -58,7 +58,7 @@ class WorkoutCommentPolyglotIntegrationTest extends AbstractPostgresIntegrationT
         // Polyglot link is checked in code: Mongo has no foreign key.
         mockMvc.perform(post("/api/workouts/999/comments")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(commentJson("Maks", "Cannot attach to missing workout")))
+                        .content(commentJson("Danila", "Cannot attach to missing workout")))
                 .andExpect(status().isNotFound());
         assertThat(commentRepository.count()).isZero();
 
@@ -68,10 +68,10 @@ class WorkoutCommentPolyglotIntegrationTest extends AbstractPostgresIntegrationT
 
         mockMvc.perform(post("/api/workouts/{id}/comments", workoutId)
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(commentJson("Maks", "Flexible note in Mongo")))
+                        .content(commentJson("Danila", "Flexible note in Mongo")))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.workoutId").value(workoutId))
-                .andExpect(jsonPath("$.author").value("Maks"));
+                .andExpect(jsonPath("$.author").value("Danila"));
 
         mockMvc.perform(get("/api/workouts/{id}/comments", workoutId))
                 .andExpect(status().isOk())

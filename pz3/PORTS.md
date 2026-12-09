@@ -5,7 +5,7 @@ Formula: OFFSET = index × 10
 
 | Student   | Index | API  | DB (internal)        | Nginx (public) |
 |-----------|-------|------|-----------------------|-----------------|
-| suxan0827 | 0     | 5000 | 5432 / 27017          | 8080            |
+| danadranovskij-232 | 0     | 5000 | 5432 / 27017          | 8080            |
 
 Reserved: 22 (SSH).
-Last verified: 2026-08-25, by suxan0827, via `docker ps` + `ss -tulpn` (Lesson 2).
+Last verified: 2026-08-25, by danadranovskij-232, via `docker ps` + `ss -tulpn` (Lesson 2).

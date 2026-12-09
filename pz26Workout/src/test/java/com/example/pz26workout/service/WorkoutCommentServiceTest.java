@@ -44,11 +44,11 @@ class WorkoutCommentServiceTest {
             return comment;
         });
 
-        var result = service.create(1L, new WorkoutCommentRequest(" Maks ", " Great workout "));
+        var result = service.create(1L, new WorkoutCommentRequest(" Danila ", " Great workout "));
 
         assertThat(result.id()).isEqualTo("comment-1");
         assertThat(result.workoutId()).isEqualTo(1L);
-        assertThat(result.author()).isEqualTo("Maks");
+        assertThat(result.author()).isEqualTo("Danila");
         assertThat(result.text()).isEqualTo("Great workout");
         assertThat(result.createdAt()).isNotNull();
     }

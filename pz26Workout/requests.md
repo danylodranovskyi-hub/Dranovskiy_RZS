@@ -30,7 +30,7 @@ POST /api/workouts/1/comments
 Content-Type: application/json
 
 {
-  "author": "Maks",
+  "author": "Danila",
   "text": "Ранкове тренування пройшло добре. Вільна структура нотатки."
 }
 ```
@@ -38,7 +38,7 @@ Content-Type: application/json
 ```powershell
 curl -X POST "http://localhost:8080/api/workouts/1/comments" `
   -H "Content-Type: application/json" `
-  -d "{""author"":""Maks"",""text"":""Ранкове тренування пройшло добре.""}"
+  -d "{""author"":""Danila"",""text"":""Ранкове тренування пройшло добре.""}"
 ```
 
 Відповідь `201 Created`:
@@ -47,7 +47,7 @@ curl -X POST "http://localhost:8080/api/workouts/1/comments" `
 {
   "id": "<comment-id>",
   "workoutId": 1,
-  "author": "Maks",
+  "author": "Danila",
   "text": "Ранкове тренування пройшло добре. Вільна структура нотатки.",
   "createdAt": "2026-12-09T10:15:30.123456Z"
 }
@@ -70,7 +70,7 @@ curl "http://localhost:8080/api/workouts/1/comments"
   {
     "id": "<new-comment-id>",
     "workoutId": 1,
-    "author": "Maks",
+    "author": "Danila",
     "text": "Новіша нотатка",
     "createdAt": "2026-12-09T10:20:00Z"
   },
@@ -137,7 +137,7 @@ POST /api/workouts/999/comments
 Content-Type: application/json
 
 {
-  "author": "Maks",
+  "author": "Danila",
   "text": "Comment for missing workout"
 }
 ```
@@ -160,7 +160,7 @@ POST /api/workouts/1/comments
 Content-Type: application/json
 
 {
-  "author": "Maks",
+  "author": "Danila",
   "text": "   "
 }
 ```

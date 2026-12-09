@@ -36,7 +36,7 @@ class WorkoutCommentControllerTest {
     @Test
     void listReturnsDtoArray() throws Exception {
         when(commentService.findByWorkoutId(1L)).thenReturn(List.of(
-                new WorkoutCommentDto("c1", 1L, "Maks", "Great", Instant.parse("2026-12-01T10:00:00Z"))
+                new WorkoutCommentDto("c1", 1L, "Danila", "Great", Instant.parse("2026-12-01T10:00:00Z"))
         ));
 
         mockMvc.perform(get("/api/workouts/1/comments"))
@@ -49,12 +49,12 @@ class WorkoutCommentControllerTest {
     @Test
     void create_returns201ForValidDocument() throws Exception {
         when(commentService.create(eq(1L), any())).thenReturn(
-                new WorkoutCommentDto("c1", 1L, "Maks", "Great", Instant.now()));
+                new WorkoutCommentDto("c1", 1L, "Danila", "Great", Instant.now()));
 
         mockMvc.perform(post("/api/workouts/1/comments")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {"author":"Maks","text":"Great workout"}
+                                {"author":"Danila","text":"Great workout"}
                                 """))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.id").value("c1"))
@@ -66,7 +66,7 @@ class WorkoutCommentControllerTest {
         mockMvc.perform(post("/api/workouts/1/comments")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {"author":"Maks","text":"   "}
+                                {"author":"Danila","text":"   "}
                                 """))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.message").value("Validation failed"))
@@ -81,7 +81,7 @@ class WorkoutCommentControllerTest {
         mockMvc.perform(post("/api/workouts/999/comments")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {"author":"Maks","text":"Great workout"}
+                                {"author":"Danila","text":"Great workout"}
                                 """))
                 .andExpect(status().isNotFound());
     }
@@ -89,12 +89,12 @@ class WorkoutCommentControllerTest {
     @Test
     void updateAndDeleteWork() throws Exception {
         when(commentService.update(eq(1L), eq("c1"), any())).thenReturn(
-                new WorkoutCommentDto("c1", 1L, "Maks", "Updated", Instant.now()));
+                new WorkoutCommentDto("c1", 1L, "Danila", "Updated", Instant.now()));
 
         mockMvc.perform(put("/api/workouts/1/comments/c1")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {"author":"Maks","text":"Updated"}
+                                {"author":"Danila","text":"Updated"}
                                 """))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.text").value("Updated"));

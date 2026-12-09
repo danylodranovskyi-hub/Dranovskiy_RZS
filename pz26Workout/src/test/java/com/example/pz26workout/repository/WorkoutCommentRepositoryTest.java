@@ -37,7 +37,7 @@ class WorkoutCommentRepositoryTest {
     @Test
     void mongoRepositoryProvidesFullCrud() {
         WorkoutComment comment = new WorkoutComment(
-                null, 1L, "Maks", "Great workout", Instant.now());
+                null, 1L, "Danila", "Great workout", Instant.now());
         WorkoutComment saved = repository.save(comment);
 
         assertThat(saved.getId()).isNotBlank();

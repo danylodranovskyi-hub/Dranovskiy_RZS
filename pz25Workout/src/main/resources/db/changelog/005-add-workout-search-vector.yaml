@@ -1,7 +1,7 @@
 databaseChangeLog:
   - changeSet:
       id: 005-add-workout-search-vector
-      author: maks
+      author: Danila
       changes:
         - sql:
             splitStatements: false

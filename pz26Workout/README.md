@@ -109,7 +109,7 @@ DELETE /api/workouts/{workoutId}/comments/{commentId}
 
 ```json
 {
-  "author": "Maks",
+  "author": "Danila",
   "text": "Flexible note in MongoDB"
 }
 ```
