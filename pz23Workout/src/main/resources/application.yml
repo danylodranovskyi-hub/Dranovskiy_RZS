@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: pz23Workout
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/workoutdb}
+    username: ${DB_USERNAME:workout}
+    password: ${DB_PASSWORD:workout}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+  data:
+    web:
+      pageable:
+        max-page-size: 100
+
+logging:
+  level:
+    org.hibernate.SQL: INFO

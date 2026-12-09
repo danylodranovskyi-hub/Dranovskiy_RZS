@@ -1,0 +1,29 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: pz26-workout-postgres
+    environment:
+      POSTGRES_DB: workoutdb
+      POSTGRES_USER: workout
+      POSTGRES_PASSWORD: workout
+    ports:
+      - "5432:5432"
+    volumes:
+      - workout_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U workout -d workoutdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  mongodb:
+    image: mongo:7
+    container_name: pz26-workout-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - workout_mongo_data:/data/db
+
+volumes:
+  workout_pgdata:
+  workout_mongo_data:

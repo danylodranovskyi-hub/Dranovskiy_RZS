@@ -1,0 +1,16 @@
+databaseChangeLog:
+  - changeSet:
+      id: 004-create-count-function
+      author: maks
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE OR REPLACE FUNCTION count_workouts_by_category(p_category VARCHAR)
+              RETURNS BIGINT
+              LANGUAGE sql
+              AS $$
+                SELECT COUNT(*)
+                FROM workouts
+                WHERE lower(category) = lower(p_category);
+              $$;

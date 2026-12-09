@@ -1,0 +1,40 @@
+databaseChangeLog:
+  - changeSet:
+      id: 005-add-workout-search-vector
+      author: maks
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              ALTER TABLE workouts
+              ADD COLUMN IF NOT EXISTS search_vector tsvector;
+
+              UPDATE workouts
+              SET search_vector =
+                setweight(to_tsvector('simple', coalesce(title, '')), 'A') ||
+                setweight(to_tsvector('simple', coalesce(category, '')), 'B') ||
+                setweight(to_tsvector('simple', coalesce(notes, '')), 'C')
+              WHERE search_vector IS NULL;
+
+              CREATE INDEX IF NOT EXISTS workouts_search_vector_gin
+              ON workouts USING GIN (search_vector);
+
+              CREATE OR REPLACE FUNCTION set_workouts_search_vector()
+              RETURNS trigger
+              LANGUAGE plpgsql
+              AS $$
+              BEGIN
+                NEW.search_vector :=
+                  setweight(to_tsvector('simple', coalesce(NEW.title, '')), 'A') ||
+                  setweight(to_tsvector('simple', coalesce(NEW.category, '')), 'B') ||
+                  setweight(to_tsvector('simple', coalesce(NEW.notes, '')), 'C');
+                RETURN NEW;
+              END;
+              $$;
+
+              DROP TRIGGER IF EXISTS workouts_search_vector_trigger ON workouts;
+
+              CREATE TRIGGER workouts_search_vector_trigger
+              BEFORE INSERT OR UPDATE ON workouts
+              FOR EACH ROW
+              EXECUTE FUNCTION set_workouts_search_vector();

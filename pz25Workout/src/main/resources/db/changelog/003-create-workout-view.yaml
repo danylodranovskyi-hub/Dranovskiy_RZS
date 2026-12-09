@@ -1,0 +1,15 @@
+databaseChangeLog:
+  - changeSet:
+      id: 003-create-workout-view
+      author: maks
+      changes:
+        - sql:
+            splitStatements: false
+            sql: |
+              CREATE OR REPLACE VIEW workout_speed_view AS
+              SELECT id,
+                     title,
+                     category,
+                     ROUND(((distance_km / NULLIF(duration_minutes, 0)) * 60)::numeric, 2) AS "speedKmh"
+              FROM workouts
+              WHERE distance_km > 0;

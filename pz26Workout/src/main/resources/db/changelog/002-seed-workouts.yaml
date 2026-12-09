@@ -1,0 +1,165 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002-seed-workouts
+      author: maks
+      changes:
+        - insert:
+            tableName: workouts
+            columns:
+              - column: {name: title, value: "Morning Run 01"}
+              - column: {name: category, value: "Cardio"}
+              - column: {name: duration_minutes, valueNumeric: 35}
+              - column: {name: distance_km, valueNumeric: 5.2}
+              - column: {name: notes, value: "Seeded workout for pagination demo"}
+        - insert:
+            tableName: workouts
+            columns:
+              - column: {name: title, value: "Strength Basics 02"}
+              - column: {name: category, value: "Strength"}
+              - column: {name: duration_minutes, valueNumeric: 50}
+              - column: {name: distance_km, valueNumeric: 0}
+              - column: {name: notes, value: "Seeded workout for pagination demo"}
+        - insert:
+            tableName: workouts
+            columns:
+              - column: {name: title, value: "Interval Ride 03"}
+              - column: {name: category, value: "Cardio"}
+              - column: {name: duration_minutes, valueNumeric: 45}
+              - column: {name: distance_km, valueNumeric: 15}
+              - column: {name: notes, value: "Seeded workout for pagination demo"}
+        - insert:
+            tableName: workouts
+            columns:
+              - column: {name: title, value: "Evening Mobility 04"}
+              - column: {name: category, value: "Mobility"}
+              - column: {name: duration_minutes, valueNumeric: 25}
+              - column: {name: distance_km, valueNumeric: 0}
+              - column: {name: notes, value: "Seeded workout for pagination demo"}
+        - insert:
+            tableName: workouts
+            columns:
+              - column: {name: title, value: "Functional Circuit 05"}
+              - column: {name: category, value: "Strength"}
+              - column: {name: duration_minutes, valueNumeric: 55}
+              - column: {name: distance_km, valueNumeric: 0}
+              - column: {name: notes, value: "Seeded workout for pagination demo"}
+        - insert:
+            tableName: workouts
+            columns:
+              - column: {name: title, value: "Sprint Session 06"}
+              - column: {name: category, value: "HIIT"}
+              - column: {name: duration_minutes, valueNumeric: 30}
+              - column: {name: distance_km, valueNumeric: 4}
+              - column: {name: notes, value: "Seeded workout for pagination demo"}
+        - insert:
+            tableName: workouts
+            columns:
+              - column: {name: title, value: "Back Yoga 07"}
+              - column: {name: category, value: "Flexibility"}
+              - column: {name: duration_minutes, valueNumeric: 40}
+              - column: {name: distance_km, valueNumeric: 0}
+              - column: {name: notes, value: "Seeded workout for pagination demo"}
+        - insert:
+            tableName: workouts
+            columns:
+              - column: {name: title, value: "City Cycling 08"}
+              - column: {name: category, value: "Cardio"}
+              - column: {name: duration_minutes, valueNumeric: 60}
+              - column: {name: distance_km, valueNumeric: 20}
+              - column: {name: notes, value: "Seeded workout for pagination demo"}
+        - insert:
+            tableName: workouts
+            columns:
+              - column: {name: title, value: "Core Workout 09"}
+              - column: {name: category, value: "Strength"}
+              - column: {name: duration_minutes, valueNumeric: 35}
+              - column: {name: distance_km, valueNumeric: 0}
+              - column: {name: notes, value: "Seeded workout for pagination demo"}
+        - insert:
+            tableName: workouts
+            columns:
+              - column: {name: title, value: "Full Body Stretch 10"}
+              - column: {name: category, value: "Flexibility"}
+              - column: {name: duration_minutes, valueNumeric: 30}
+              - column: {name: distance_km, valueNumeric: 0}
+              - column: {name: notes, value: "Seeded workout for pagination demo"}
+        - insert:
+            tableName: workouts
+            columns:
+              - column: {name: title, value: "Pool Swim 11"}
+              - column: {name: category, value: "Cardio"}
+              - column: {name: duration_minutes, valueNumeric: 45}
+              - column: {name: distance_km, valueNumeric: 1.5}
+              - column: {name: notes, value: "Seeded workout for pagination demo"}
+        - insert:
+            tableName: workouts
+            columns:
+              - column: {name: title, value: "Heavy Lifting 12"}
+              - column: {name: category, value: "Strength"}
+              - column: {name: duration_minutes, valueNumeric: 70}
+              - column: {name: distance_km, valueNumeric: 0}
+              - column: {name: notes, value: "Seeded workout for pagination demo"}
+        - insert:
+            tableName: workouts
+            columns:
+              - column: {name: title, value: "CrossFit Mix 13"}
+              - column: {name: category, value: "HIIT"}
+              - column: {name: duration_minutes, valueNumeric: 40}
+              - column: {name: distance_km, valueNumeric: 0}
+              - column: {name: notes, value: "Seeded workout for pagination demo"}
+        - insert:
+            tableName: workouts
+            columns:
+              - column: {name: title, value: "Park Walk 14"}
+              - column: {name: category, value: "Cardio"}
+              - column: {name: duration_minutes, valueNumeric: 50}
+              - column: {name: distance_km, valueNumeric: 4.5}
+              - column: {name: notes, value: "Seeded workout for pagination demo"}
+        - insert:
+            tableName: workouts
+            columns:
+              - column: {name: title, value: "Pilates Flow 15"}
+              - column: {name: category, value: "Mobility"}
+              - column: {name: duration_minutes, valueNumeric: 45}
+              - column: {name: distance_km, valueNumeric: 0}
+              - column: {name: notes, value: "Seeded workout for pagination demo"}
+        - insert:
+            tableName: workouts
+            columns:
+              - column: {name: title, value: "Jump Rope 16"}
+              - column: {name: category, value: "HIIT"}
+              - column: {name: duration_minutes, valueNumeric: 20}
+              - column: {name: distance_km, valueNumeric: 0}
+              - column: {name: notes, value: "Seeded workout for pagination demo"}
+        - insert:
+            tableName: workouts
+            columns:
+              - column: {name: title, value: "Rowing Intervals 17"}
+              - column: {name: category, value: "Cardio"}
+              - column: {name: duration_minutes, valueNumeric: 35}
+              - column: {name: distance_km, valueNumeric: 6}
+              - column: {name: notes, value: "Seeded workout for pagination demo"}
+        - insert:
+            tableName: workouts
+            columns:
+              - column: {name: title, value: "Kettlebell Drills 18"}
+              - column: {name: category, value: "Strength"}
+              - column: {name: duration_minutes, valueNumeric: 40}
+              - column: {name: distance_km, valueNumeric: 0}
+              - column: {name: notes, value: "Seeded workout for pagination demo"}
+        - insert:
+            tableName: workouts
+            columns:
+              - column: {name: title, value: "Breathing Practice 19"}
+              - column: {name: category, value: "Mobility"}
+              - column: {name: duration_minutes, valueNumeric: 15}
+              - column: {name: distance_km, valueNumeric: 0}
+              - column: {name: notes, value: "Seeded workout for pagination demo"}
+        - insert:
+            tableName: workouts
+            columns:
+              - column: {name: title, value: "Morning Warmup 20"}
+              - column: {name: category, value: "Flexibility"}
+              - column: {name: duration_minutes, valueNumeric: 20}
+              - column: {name: distance_km, valueNumeric: 0}
+              - column: {name: notes, value: "Seeded workout for pagination demo"}

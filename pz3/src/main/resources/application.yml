@@ -1,0 +1,25 @@
+report:
+  # 1-го числа кожного місяця о 08:00 — автоматична розсилка звіту за попередній місяць
+  cron: "0 0 8 1 * *"
+  # Список отримувачів — зі змінної оточення (в git секретів немає)
+  recipients: ${REPORT_RECIPIENTS:boss@example.com,sales-lead@example.com}
+  # Вбудований TTF-шрифт з підтримкою кирилиці
+  font-path: "classpath:fonts/DejaVuSans.ttf"
+
+spring:
+  # Активуємо профіль local: якщо поряд є application-local.yml (у .gitignore) —
+  # SMTP-секрети підхопляться автоматично, без додаткових аргументів.
+  profiles:
+    active: local
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:mydb}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}

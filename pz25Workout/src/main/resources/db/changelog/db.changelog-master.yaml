@@ -1,0 +1,16 @@
+databaseChangeLog:
+  - include:
+      file: 001-create-workouts.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 002-seed-workouts.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 003-create-workout-view.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 004-create-count-function.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: 005-add-workout-search-vector.yaml
+      relativeToChangelogFile: true
